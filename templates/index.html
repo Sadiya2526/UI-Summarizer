@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>UI Summarizer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="app">
+        <section class="workspace">
+            <h1>UI Summarizer</h1>
+            <form method="post">
+                <label for="text">Text to summarize</label>
+                <textarea id="text" name="text" rows="12" placeholder="Paste text here...">{{ original_text }}</textarea>
+                <button type="submit">Summarize</button>
+            </form>
+
+            {% if summary %}
+            <section class="result">
+                <h2>Summary</h2>
+                <p>{{ summary }}</p>
+            </section>
+            {% endif %}
+        </section>
+    </main>
+</body>
+</html>
